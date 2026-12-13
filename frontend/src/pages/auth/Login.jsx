@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import AuthLayout from "../../components/layout/AuthLayout";
 import TextField from "../../components/common/TextField";
 import Button from "../../components/common/Button";
@@ -21,12 +21,16 @@ export default function Login() {
   const { values, errors, handleChange, handleBlur, handleSubmit } = useForm(initialValues, validate);
   const [status, setStatus] = useState("idle"); // idle | submitting | success
   const [showResetNotice, setShowResetNotice] = useState(false);
+  const navigate = useNavigate();
 
   // MOCK behaviour only: no API call. Real authentication comes with the backend phase.
   const onValid = () => {
-    setStatus("submitting");
-    setTimeout(() => setStatus("success"), 600);
-  };
+  setStatus("submitting");
+
+  setTimeout(() => {
+    navigate("/customer/services");
+  }, 600);
+};
 
   return (
     <AuthLayout title="Welcome back" subtitle="Log in to your ServEase account.">
